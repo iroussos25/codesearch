@@ -99,14 +99,14 @@ Tests use table-driven patterns with temporary file trees. Coverage includes:
 
 ## Benchmark: Parallel vs Sequential
 
-Searching 11,775 files for `import` (42,753 matches) on an 8-core machine:
+Searching 11,776 files for `import` (42,756 matches) on an 8-core machine, both runs with warm filesystem cache:
 
 | Mode | Workers | Time |
 |------|---------|------|
-| Sequential | 1 | 40.34s |
+| Sequential | 1 | 1.723s |
 | Parallel (default) | 8 | 0.543s |
 
-**~74x speedup.** The parallel run keeps all cores and the disk pipeline saturated, while the sequential run idles between file reads.
+**~3.2x speedup** on a warm cache, where disk I/O is not the bottleneck. On a cold cache (files not yet in RAM) the gap is far larger — the sequential run must wait on disk between every file read, while the worker pool keeps the pipeline saturated across all cores.
 
 ```bash
 # Reproduce it yourself:

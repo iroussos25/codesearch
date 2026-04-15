@@ -116,4 +116,4 @@ codesearch --pattern "import" --path ./your-project --stats
 
 ## Author
 
-**Ioannis Roussos** — [Portfolio](https://github.com/iroussos25)
+**Giannis Roussos** — [Portfolio](https://giannisroussos.com)

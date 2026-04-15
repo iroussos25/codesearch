@@ -1,5 +1,7 @@
 # codesearch
 
+[![CI](https://github.com/iroussos25/codesearch/actions/workflows/ci.yml/badge.svg)](https://github.com/iroussos25/codesearch/actions/workflows/ci.yml)
+
 A fast, concurrent code search tool written in Go. It recursively searches files for a regex pattern using a bounded worker pool — real parallelism, not just goroutine-per-file. Built as a portfolio piece to demonstrate Go fundamentals: concurrency with goroutines and channels, the standard library, table-driven tests, and clean CLI design.
 
 ## Installation
